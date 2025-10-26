@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer components {
+    .pending-bg-color {
+        @apply bg-violet-100;
+    }
+
+    .pending-color {
+        @apply text-violet-800;
+    }
+
+    .pending-badge {
+        @apply bg-violet-200 text-violet-800;
+    }
+
+    .inprogress-color {
+        @apply text-blue-500;
+    }
+
+    .inprogress-bg-color {
+        @apply bg-blue-100;
+    }
+
+    .inprogress-badge {
+        @apply bg-blue-200 text-blue-800;
+    }
+
+    .completed-color {
+        @apply text-green-700;
+    }
+
+    .completed-bg-color {
+        @apply bg-green-100;
+    }
+
+    .completed-badge {
+        @apply bg-green-200 text-green-800;
+    }
+
+    .low-color {
+        @apply text-green-500;
+    }
+
+    .low-bg-color {
+        @apply bg-green-100;
+    }
+
+    .medium-color {
+        @apply text-orange-500;
+    }
+
+    .medium-bg-color {
+        @apply bg-orange-200;
+    }
+
+    .high-color {
+        @apply text-red-600;
+    }
+
+    .high-bg-color {
+        @apply bg-red-200;
+    }
+
+
+}
+
+.loader {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20%;
+    width: 80px;
+    height: 80px;
+    padding-left: 0;
+}
+
+.loader:after {
+    content: ' ';
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin: 8px;
+    border-radius: 50%;
+    border: 6px solid #fa9c23;
+    border-color: #fa9c23 transparent;
+    animation: lds-dual-ring 1.2s linear infinite;
+}
