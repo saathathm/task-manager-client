@@ -25,6 +25,7 @@ function App() {
 
           <Route element={<PrivateRoute />}>
             {/* for admin and users */}
+            <Route index element={<DashboardSelector />} />
             <Route path="/dashboard" element={<DashboardSelector />} />
 
             {/* for admin */}

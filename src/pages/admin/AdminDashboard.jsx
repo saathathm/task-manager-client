@@ -6,11 +6,17 @@ import RecentTasksTable from "../../components/widgets/RecentTasksTable";
 import { Fragment, useEffect } from "react";
 import { getSummary, getTasks } from "../../actions/taskAction";
 import Loader from "../../components/layout/Loader";
+import { useNavigate } from "react-router-dom";
 
 function AdminDashboard() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { user } = useSelector((state) => state.authState);
   const { loading, summary, tasks } = useSelector((state) => state.tasksState);
+
+  const handleCreateTask = () => {
+    navigate("/task/create");
+  };
 
   useEffect(() => {
     dispatch(getSummary());
@@ -66,7 +72,10 @@ function AdminDashboard() {
                 You haven’t created any tasks yet. Start by creating and
                 assigning tasks to your team members to get things moving!
               </p>
-              <button className="mt-5 px-5 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg shadow hover:bg-blue-700 transition-colors">
+              <button
+                onClick={handleCreateTask}
+                className="mt-5 px-5 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg shadow hover:bg-blue-700 transition-colors"
+              >
                 + Create Task
               </button>
             </div>
